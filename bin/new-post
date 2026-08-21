@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Create a new blog post in _posts/ with today's date and standard front matter.
+#
+# Usage: bin/new-post [options] "Post title"
+#   -s, --subject SUBJECT   subject for front matter (default: unclassified)
+#   -t, --tags a,b,c        comma-separated tags
+#   -d, --draft             write to _drafts/ instead of _posts/
+#   -e, --edit              open the new file in $EDITOR
+#   -h, --help              show this help
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; }
+
+subject="unclassified"
+tags=""
+dir="_posts"
+edit=false
+title=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -s|--subject) subject="$2"; shift 2 ;;
+    -t|--tags)    tags="$2"; shift 2 ;;
+    -d|--draft)   dir="_drafts"; shift ;;
+    -e|--edit)    edit=true; shift ;;
+    -h|--help)    usage; exit 0 ;;
+    --)           shift; title="$*"; break ;;
+    -*)           echo "unknown option: $1" >&2; usage >&2; exit 1 ;;
+    *)            title="${title:+$title }$1"; shift ;;
+  esac
+done
+
+if [[ -z "$title" ]]; then
+  echo "error: a title is required" >&2
+  usage >&2
+  exit 1
+fi
+
+slug="$(printf '%s' "$title" \
+  | tr '[:upper:]' '[:lower:]' \
+  | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+
+if [[ -z "$slug" ]]; then
+  echo "error: title produced an empty slug" >&2
+  exit 1
+fi
+
+path="$dir/$(date +%Y-%m-%d)-$slug.md"
+
+if [[ -e "$path" ]]; then
+  echo "error: $path already exists" >&2
+  exit 1
+fi
+
+mkdir -p "$dir"
+
+tag_block=""
+if [[ -n "$tags" ]]; then
+  IFS=',' read -ra tag_list <<< "$tags"
+  for tag in "${tag_list[@]}"; do
+    tag="$(printf '%s' "$tag" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
+    [[ -n "$tag" ]] && tag_block+="    - $tag"$'\n'
+  done
+fi
+
+yaml_title="$(printf '%s' "$title" | sed -E 's/\\/\\\\/g; s/"/\\"/g')"
+
+{
+  echo "---"
+  echo "title: \"$yaml_title\""
+  echo "layout: post"
+  echo "description: \"\""
+  echo "subject: \"$subject\""
+  if [[ -n "$tag_block" ]]; then
+    echo "tags:"
+    printf '%s' "$tag_block"
+  else
+    echo "tags: []"
+  fi
+  echo "---"
+  echo
+} > "$path"
+
+echo "$path"
+
+if $edit; then
+  "${EDITOR:-vi}" "$path"
+fi

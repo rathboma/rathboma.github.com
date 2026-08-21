@@ -1,35 +1,8 @@
 require 'fileutils'
 
-template = <<-eos
----
-title: TITLE
-layout: post
-description: blog post by Matthew Rathbone
-subject: SUBJECT
-tags:
-- tag1
----
-Once upon a time...
-
-eos
-
 def ask(question)
   print(question + ": ")
   STDIN.gets.chomp
-end
-
-
-desc "create a new post, and puts it in the drafts folder"
-
-task :new do
-  title = ask("title")
-  subject = ask("subject")
-  dt = Time.now.strftime("%Y-%m-%d")
-  system("mkdir -p drafts")
-  filename = "_drafts/#{dt}-#{title.downcase.gsub(/\s+/, "-")}.md"
-  File.open(filename, 'w') { |file|
-    file.puts template.gsub("TITLE", title).gsub("SUBJECT", subject)
-  }
 end
 
 
