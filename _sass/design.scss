@@ -513,6 +513,7 @@ a:hover { text-decoration: underline; }
     padding: 2px 6px;
     border-radius: 5px;
     word-wrap: break-word;
+
   }
 
   table {
@@ -613,8 +614,7 @@ a:hover { text-decoration: underline; }
 
   // 5) code inside a block: reset the inline-code pill chrome
   pre code,
-  .highlight code,
-  code[class*="language-"] {
+  .highlight code {
     background: none;
     color: inherit;
     padding: 0;
