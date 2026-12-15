@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turn It! Rotation practice for NNAT-style puzzles</title>
+  <meta name="description" content="A free practice page that helps kids see how pictures turn: follow one square through quarter turns, half turns and folds, like the rotation puzzles on the NNAT." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fathom - beautiful, simple website analytics -->
+  <script src="https://cdn.usefathom.com/script.js" data-site="YTHYQJZR" defer></script>
+  <!-- / Fathom -->
+</head>
+<body>
+  <header class="top">
+    <h1>Turn It!</h1>
+    <p class="tagline">Learn how pictures turn by following one square.</p>
+    <nav class="tabs" role="tablist" aria-label="Activities">
+      <button class="tab" role="tab" data-mode="bug" aria-selected="true">🐞 Follow the Bug</button>
+      <button class="tab" role="tab" data-mode="turn" aria-selected="false">🔄 Turn It Yourself</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Follow the Bug: guess where a square lands, then watch the picture turn. -->
+    <section id="mode-bug" class="mode" role="tabpanel">
+      <div class="level-bar">
+        <button class="icon-btn" id="bug-prev" aria-label="Easier level">‹</button>
+        <div class="level-info">
+          <div class="level-name" id="bug-level-name"></div>
+          <div class="dots" id="bug-dots" aria-label="Puzzles in this level"></div>
+        </div>
+        <button class="icon-btn" id="bug-next-level" aria-label="Harder level">›</button>
+      </div>
+
+      <div class="instruction" id="bug-instruction"></div>
+
+      <div class="boards" id="bug-boards">
+        <figure class="board">
+          <figcaption>Before</figcaption>
+          <div class="card-wrap" id="bug-wrap">
+            <div class="card-rot" id="bug-rot"><div id="bug-card"></div></div>
+            <svg class="trail" id="bug-trail" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          </div>
+        </figure>
+        <div class="between" id="bug-between" aria-hidden="true"></div>
+        <figure class="board">
+          <figcaption>After</figcaption>
+          <div class="card-wrap"><div id="bug-answer"></div></div>
+        </figure>
+      </div>
+
+      <p class="coach" id="bug-coach" aria-live="polite"></p>
+      <div class="actions" id="bug-actions"></div>
+    </section>
+
+    <!-- Turn It Yourself: turn and fold the card with your own hands. -->
+    <section id="mode-turn" class="mode" role="tabpanel" hidden>
+      <nav class="subtabs" aria-label="Turn It Yourself activities">
+        <button class="subtab" data-activity="match" aria-pressed="true">Match it</button>
+        <button class="subtab" data-activity="fold" aria-pressed="false">Fold it</button>
+        <button class="subtab" data-activity="flip" aria-pressed="false">Turned or flipped?</button>
+        <span class="stars" id="turn-stars" aria-label="Stars"></span>
+      </nav>
+
+      <div class="boards turn-boards" id="turn-boards">
+        <figure class="board">
+          <figcaption id="turn-left-caption">Your card</figcaption>
+          <div class="card-wrap turnable-wrap" id="turn-wrap">
+            <div class="card-rot turnable" id="turn-rot"></div>
+          </div>
+          <div class="turn-buttons" id="turn-buttons">
+            <button class="btn turn-btn" data-turn="-1">↺ Turn left</button>
+            <button class="btn turn-btn" data-turn="1">Turn right ↻</button>
+          </div>
+          <div class="moves" id="turn-moves" aria-live="polite"></div>
+        </figure>
+        <div class="between arrow" aria-hidden="true">→</div>
+        <figure class="board">
+          <figcaption id="turn-right-caption">Make it look like this</figcaption>
+          <div class="card-wrap"><div class="card-rot" id="turn-target-rot"><div id="turn-target"></div></div></div>
+        </figure>
+      </div>
+
+      <div class="choice-buttons" id="flip-choices" hidden>
+        <button class="btn big" data-choice="turn">It was <b>turned</b> ↻</button>
+        <button class="btn big" data-choice="flip">It was <b>flipped</b> ⇋</button>
+      </div>
+
+      <p class="coach" id="turn-coach" aria-live="polite"></p>
+      <div class="actions" id="turn-actions"></div>
+    </section>
+
+    <details class="grownups">
+      <summary>For grown-ups: the method and the move map</summary>
+      <p>Rotation puzzles get easier with one habit: <b>pick one square that stands out, say where it is, and follow it</b>. Then check a second square next to it. If the second square is still next to the first one in the same order going around, the picture was turned. If the order is backwards, it was flipped (a mirror image), which is a common wrong answer.</p>
+      <table class="move-map">
+        <thead>
+          <tr><th>Starts at</th><th>Quarter turn right ↻</th><th>Quarter turn left ↺</th><th>Upside down (either way)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Top side</td><td>Right side</td><td>Left side</td><td>Bottom side</td></tr>
+          <tr><td>Right side</td><td>Bottom side</td><td>Top side</td><td>Left side</td></tr>
+          <tr><td>Top-left corner</td><td>Top-right corner</td><td>Bottom-left corner</td><td>Bottom-right corner</td></tr>
+          <tr><td>Bottom-right corner</td><td>Bottom-left corner</td><td>Top-right corner</td><td>Top-left corner</td></tr>
+        </tbody>
+      </table>
+      <p><b>Upside down (180°)</b> is two quarter turns. Turning right twice and turning left twice land in the same place: every square jumps to the opposite side. <b>Folding</b> flips a flap like a mirror (a triangle pointing up ends up pointing down), and only then does the picture turn. Do one step at a time.</p>
+      <p>Progress is saved in this browser only. All puzzles are made up on the spot, so there is no limit.</p>
+    </details>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="follow-the-bug.js"></script>
+  <script src="turn-it.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
