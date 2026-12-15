@@ -113,13 +113,12 @@
 
     setRotation(0, 0);
     els.trail.innerHTML = '';
-    R.renderGrid(els.card, state.grid, state.n, { onTap: pickSquare });
+    R.renderGrid(els.card, state.grid, state.n);
     R.renderGrid(els.answer, state.grid, state.n, { onTap: guessSquare, blank: true });
     els.answer.classList.add('answer-blank');
 
-    const hint = R.standoutCell(state.grid, state.n);
-    R.cellEl(els.card, hint).classList.add('hint-pulse');
-    coach('Tap a square on the <b>Before</b> card to put the ladybug on it. A square that looks different from the others is easiest to follow.');
+    // The ladybug starts on a square that is easy to follow (and the bee on the next one clockwise).
+    placeBugs();
     setActions([]);
     drawDots();
   }
@@ -136,14 +135,8 @@
     return rg[(i + 1) % rg.length];
   }
 
-  function pickSquare(r, c) {
-    if (state.phase !== 'pick' || state.busy) return;
-    if (state.n === 3 && r === 1 && c === 1) {
-      coach('The very middle square never moves when the picture turns, so it’s no fun to follow. Pick a different one!');
-      return;
-    }
-    els.card.querySelectorAll('.hint-pulse').forEach((x) => x.classList.remove('hint-pulse'));
-    state.bug = [r, c];
+  function placeBugs() {
+    state.bug = R.standoutCell(state.grid, state.n);
     R.addMarker(els.card, state.bug, 'bug');
     if (LEVELS[state.level].bee) {
       state.bee = nextOnRing(state.bug, state.n);
@@ -151,7 +144,7 @@
     }
     state.phase = 'guessBug';
     els.answer.classList.add('waiting');
-    coach(`The ladybug is on the <b>${R.posName(state.bug, state.n)}</b>. After the turn, where will it be? Tap the <b>After</b> box.`);
+    coach(`The ladybug is on the <b>${R.posName(state.bug, state.n)}</b>. After the turn, <b>where is the ladybug now?</b> Tap the <b>After</b> box.`);
   }
 
   function guessSquare(r, c) {
@@ -161,7 +154,7 @@
       R.addMarker(els.answer, state.guessBug, 'bug').classList.add('guess');
       if (state.bee) {
         state.phase = 'guessBee';
-        coach(`Now check a second square. The bee is right next to the ladybug, on the <b>${R.posName(state.bee, state.n)}</b>. Where will the bee land?`);
+        coach(`Now check a second square. The bee is right next to the ladybug, on the <b>${R.posName(state.bee, state.n)}</b>. Where is the bee now?`);
       } else {
         play();
       }

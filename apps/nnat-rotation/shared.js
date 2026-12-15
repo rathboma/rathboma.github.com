@@ -124,7 +124,9 @@
     };
     const all = [...Array(n * n).keys()].filter(ok);
     const unique = all.filter((i) => counts[grid[i].color + (grid[i].tri || '')] === 1 && grid[i].color !== 'w');
-    const best = unique.find(isCorner) ?? unique[0] ?? all.find(isCorner) ?? all[0];
+    // Pick at random among the best spots so the ladybug doesn't always start in the same place.
+    const tiers = [unique.filter(isCorner), unique, all.filter(isCorner), all];
+    const best = pick(tiers.find((t) => t.length));
     return [Math.floor(best / n), best % n];
   }
 
