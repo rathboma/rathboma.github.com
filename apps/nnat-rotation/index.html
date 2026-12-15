@@ -11,88 +11,68 @@
   <!-- / Fathom -->
 </head>
 <body>
-  <header class="top">
-    <h1>Turn It!</h1>
-    <p class="tagline">Learn how pictures turn by following one square.</p>
-    <nav class="tabs" role="tablist" aria-label="Activities">
-      <button class="tab" role="tab" data-mode="bug" aria-selected="true">🐞 Follow the Bug</button>
-      <button class="tab" role="tab" data-mode="turn" aria-selected="false">🔄 Turn It Yourself</button>
-    </nav>
-  </header>
+  <!-- Start page: what each activity is and how to play it. -->
+  <section id="home" class="screen">
+    <header class="top">
+      <h1>Turn It!</h1>
+      <p class="tagline">Pick one square. Follow it as the picture turns.</p>
+    </header>
 
-  <main>
-    <!-- Follow the Bug: guess where a square lands, then watch the picture turn. -->
-    <section id="mode-bug" class="mode" role="tabpanel">
-      <div class="level-bar">
-        <button class="icon-btn" id="bug-prev" aria-label="Easier level">‹</button>
-        <div class="level-info">
-          <div class="level-name" id="bug-level-name"></div>
-          <div class="dots" id="bug-dots" aria-label="Puzzles in this level"></div>
+    <div class="activity-list">
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🐞</div>
+        <div class="activity-body">
+          <h2>Follow the Bug</h2>
+          <ol class="how">
+            <li>The picture is going to turn.</li>
+            <li>Tap where the 🐞 will be.</li>
+            <li>Watch it turn!</li>
+          </ol>
+          <div class="level-pick" id="level-pick" aria-label="Choose a level"></div>
         </div>
-        <button class="icon-btn" id="bug-next-level" aria-label="Harder level">›</button>
-      </div>
+        <button class="btn primary start" data-start="bug">Start</button>
+      </article>
 
-      <div class="instruction" id="bug-instruction"></div>
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🔄</div>
+        <div class="activity-body">
+          <h2>Match It</h2>
+          <ol class="how">
+            <li>Turn your card with ↺ and ↻, or drag it.</li>
+            <li>Make it look like the other one.</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="match">Start</button>
+      </article>
 
-      <div class="boards" id="bug-boards">
-        <figure class="board">
-          <figcaption>Before</figcaption>
-          <div class="card-wrap" id="bug-wrap">
-            <div class="card-rot" id="bug-rot"><div id="bug-card"></div></div>
-            <svg class="trail" id="bug-trail" viewBox="0 0 100 100" aria-hidden="true"></svg>
-          </div>
-        </figure>
-        <div class="between" id="bug-between" aria-hidden="true"></div>
-        <figure class="board">
-          <figcaption>After</figcaption>
-          <div class="card-wrap"><div id="bug-answer"></div></div>
-        </figure>
-      </div>
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">📄</div>
+        <div class="activity-body">
+          <h2>Fold It</h2>
+          <ol class="how">
+            <li>Tap each flap to fold it in.</li>
+            <li>Then turn your card to match.</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="fold">Start</button>
+      </article>
 
-      <p class="coach" id="bug-coach" aria-live="polite"></p>
-      <div class="actions" id="bug-actions"></div>
-    </section>
-
-    <!-- Turn It Yourself: turn and fold the card with your own hands. -->
-    <section id="mode-turn" class="mode" role="tabpanel" hidden>
-      <nav class="subtabs" aria-label="Turn It Yourself activities">
-        <button class="subtab" data-activity="match" aria-pressed="true">Match it</button>
-        <button class="subtab" data-activity="fold" aria-pressed="false">Fold it</button>
-        <button class="subtab" data-activity="flip" aria-pressed="false">Turned or flipped?</button>
-        <span class="stars" id="turn-stars" aria-label="Stars"></span>
-      </nav>
-
-      <div class="boards turn-boards" id="turn-boards">
-        <figure class="board">
-          <figcaption id="turn-left-caption">Your card</figcaption>
-          <div class="card-wrap turnable-wrap" id="turn-wrap">
-            <div class="card-rot turnable" id="turn-rot"></div>
-          </div>
-          <div class="turn-buttons" id="turn-buttons">
-            <button class="btn turn-btn" data-turn="-1">↺ Turn left</button>
-            <button class="btn turn-btn" data-turn="1">Turn right ↻</button>
-          </div>
-          <div class="moves" id="turn-moves" aria-live="polite"></div>
-        </figure>
-        <div class="between arrow" aria-hidden="true">→</div>
-        <figure class="board">
-          <figcaption id="turn-right-caption">Make it look like this</figcaption>
-          <div class="card-wrap"><div class="card-rot" id="turn-target-rot"><div id="turn-target"></div></div></div>
-        </figure>
-      </div>
-
-      <div class="choice-buttons" id="flip-choices" hidden>
-        <button class="btn big" data-choice="turn">It was <b>turned</b> ↻</button>
-        <button class="btn big" data-choice="flip">It was <b>flipped</b> ⇋</button>
-      </div>
-
-      <p class="coach" id="turn-coach" aria-live="polite"></p>
-      <div class="actions" id="turn-actions"></div>
-    </section>
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🪞</div>
+        <div class="activity-body">
+          <h2>Turned or Flipped?</h2>
+          <ol class="how">
+            <li>Look at the two pictures.</li>
+            <li>Was it turned, or flipped like a mirror?</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="flip">Start</button>
+      </article>
+    </div>
 
     <details class="grownups">
       <summary>For grown-ups: the method and the move map</summary>
-      <p>Rotation puzzles get easier with one habit: <b>pick one square that stands out, say where it is, and follow it</b>. Then check a second square next to it. If the second square is still next to the first one in the same order going around, the picture was turned. If the order is backwards, it was flipped (a mirror image), which is a common wrong answer.</p>
+      <p>Rotation puzzles get easier with one habit: <b>pick one square that stands out, say where it is, and follow it</b>. Then check a second square next to it (the bee). If the second square is still next to the first one in the same order going around, the picture was turned. If the order is backwards, it was flipped (a mirror image), which is a common wrong answer.</p>
       <table class="move-map">
         <thead>
           <tr><th>Starts at</th><th>Quarter turn right ↻</th><th>Quarter turn left ↺</th><th>Upside down (either way)</th></tr>
@@ -104,14 +84,42 @@
           <tr><td>Bottom-right corner</td><td>Bottom-left corner</td><td>Top-right corner</td><td>Top-left corner</td></tr>
         </tbody>
       </table>
-      <p><b>Upside down (180°)</b> is two quarter turns. Turning right twice and turning left twice land in the same place: every square jumps to the opposite side. <b>Folding</b> flips a flap like a mirror (a triangle pointing up ends up pointing down), and only then does the picture turn. Do one step at a time.</p>
-      <p>Progress is saved in this browser only. All puzzles are made up on the spot, so there is no limit.</p>
+      <p><b>Upside down (180°)</b> is two quarter turns. Turning right twice and turning left twice land in the same place: every square jumps to the opposite side. In Follow the Bug, levels 4 and 5 pause halfway so the two quarter turns are easy to see. <b>Folding</b> flips a flap like a mirror (a triangle pointing up ends up pointing down), and only then does the picture turn.</p>
+      <p>Each activity is a set of 5 puzzles. Follow the Bug moves up a level after 4 or more right. Progress is saved in this browser only, and every puzzle is made up on the spot.</p>
     </details>
-  </main>
+  </section>
+
+  <!-- One play area shared by every activity. -->
+  <section id="play" class="screen" hidden>
+    <div class="play-top">
+      <button class="icon-btn" id="home-btn" aria-label="Back to the start page">⌂</button>
+      <div class="dots" id="dots" aria-label="Puzzles in this set"></div>
+      <div class="level-tag" id="level-tag"></div>
+    </div>
+
+    <div class="prompt" id="prompt" aria-live="polite"></div>
+
+    <div class="boards" id="boards">
+      <div class="slot">
+        <div class="card-wrap" id="left-wrap">
+          <div class="card-rot" id="left-rot"></div>
+          <svg class="trail" id="trail" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="between" id="between" aria-hidden="true"></div>
+      <div class="slot">
+        <div class="card-wrap"><div id="right"></div></div>
+      </div>
+    </div>
+
+    <p class="coach" id="coach" aria-live="polite"></p>
+    <div class="controls" id="controls"></div>
+  </section>
 
   <script src="shared.js"></script>
-  <script src="follow-the-bug.js"></script>
-  <script src="turn-it.js"></script>
   <script src="main.js"></script>
+  <script src="bug.js"></script>
+  <script src="turn.js"></script>
+  <script>Play.boot();</script>
 </body>
 </html>

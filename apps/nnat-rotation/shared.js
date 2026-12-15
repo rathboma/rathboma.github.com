@@ -183,6 +183,15 @@
 
   const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 
+  // Turn a card element. Bugs on it turn back the other way, so they stay upright as they ride along.
+  function spin(el, deg, ms, easing) {
+    const t = ms ? `transform ${ms}ms ${easing || 'ease-in-out'}` : 'none';
+    el.style.transition = t;
+    el.style.transform = `rotate(${deg}deg)`;
+    el.style.setProperty('--counter', `${-deg}deg`);
+    el.style.setProperty('--marker-transition', t);
+  }
+
   // Simple saved progress.
   const store = {
     get(k, fallback) {
@@ -205,6 +214,6 @@
   window.Rot = {
     DIRS, OPS, OP_DEGREES, applyOp, rotateQuarters, movePos, key, randInt, pick, shuffle,
     isClear, randomGrid, posName, standoutCell, renderGrid, cellEl, addMarker, clearMarkers,
-    wait, store, COLOR_NAMES,
+    wait, spin, store, COLOR_NAMES,
   };
 })();
