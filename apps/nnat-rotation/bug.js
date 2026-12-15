@@ -4,19 +4,19 @@
   const ui = window.Play.ui;
 
   const LEVELS = [
-    { name: 'Turn right', n: 2, ops: ['cw'] },
-    { name: 'Right and left', n: 2, ops: ['cw', 'ccw'], bee: true },
-    { name: 'Bigger grid', n: 3, ops: ['cw', 'ccw'], bee: true },
-    { name: 'Upside down, slowly', n: 2, ops: ['r180'], pause: true, bee: true },
-    { name: 'Upside down, bigger', n: 3, ops: ['r180'], pause: true, bee: true },
-    { name: 'Upside down, fast', n: 3, ops: ['r180'], bee: true },
-    { name: 'Mix it up', n: [2, 3], ops: ['cw', 'ccw', 'r180'], bee: true },
+    { name: 'Quarter turn right', n: 2, ops: ['cw'] },
+    { name: 'Quarter turns, right and left', n: 2, ops: ['cw', 'ccw'], bee: true },
+    { name: 'Quarter turns, bigger grid', n: 3, ops: ['cw', 'ccw'], bee: true },
+    { name: 'Half turns, slowly', n: 2, ops: ['r180'], pause: true, bee: true },
+    { name: 'Half turns, bigger grid', n: 3, ops: ['r180'], pause: true, bee: true },
+    { name: 'Half turns, fast', n: 3, ops: ['r180'], bee: true },
+    { name: 'Quarter and half turns', n: [2, 3], ops: ['cw', 'ccw', 'r180'], bee: true },
   ];
 
   const PROMPTS = {
-    cw: ['↻', 'Turn <b>right</b>'],
-    ccw: ['↺', 'Turn <b>left</b>'],
-    r180: ['↻↻', '<b>Upside down</b>'],
+    cw: ['↻', '<b>Quarter</b> turn <b>right</b>'],
+    ccw: ['↺', '<b>Quarter</b> turn <b>left</b>'],
+    r180: ['↻↻', '<b>Half</b> turn (upside down)'],
   };
 
   const state = {

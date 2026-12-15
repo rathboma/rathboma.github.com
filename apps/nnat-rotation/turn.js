@@ -83,8 +83,8 @@
   }
 
   const TURN_BUTTONS = [
-    { label: '↺', onClick: () => turner.turn(-1), kind: 'turn', aria: 'Turn left' },
-    { label: '↻', onClick: () => turner.turn(1), kind: 'turn', aria: 'Turn right' },
+    { label: '↺', onClick: () => turner.turn(-1), kind: 'turn', aria: 'Quarter turn left' },
+    { label: '↻', onClick: () => turner.turn(1), kind: 'turn', aria: 'Quarter turn right' },
   ];
 
   // A set of 5 puzzles with progress dots, shared by all three activities.
@@ -146,9 +146,9 @@
       solved = true;
       const fewest = k === 2 ? 2 : 1;
       set.record(turner.moves <= fewest ? true : 'done');
-      const quicker = { 1: '↻', 3: '↺' }[k];
+      const quicker = { 1: 'one quarter turn right ↻', 3: 'one quarter turn left ↺' }[k];
       ui.coach(turner.moves > fewest && quicker
-        ? `<span class="yay">Yes! 🎉</span> Quicker: <span class="arrows">${quicker}</span>`
+        ? `<span class="yay">Yes! 🎉</span> Quicker: <b>${quicker}</b>`
         : '<span class="yay">Yes! 🎉</span>');
       ui.controls([nextButton(set)]);
     };
