@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turn It! Rotation practice for NNAT-style puzzles</title>
+  <meta name="description" content="A free practice page that helps kids see how pictures turn: follow one square through quarter turns, half turns and folds, like the rotation puzzles on the NNAT." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fathom - beautiful, simple website analytics -->
+  <script src="https://cdn.usefathom.com/script.js" data-site="YTHYQJZR" defer></script>
+  <!-- / Fathom -->
+</head>
+<body>
+  <!-- Start page: what each activity is and how to play it. -->
+  <section id="home" class="screen">
+    <header class="top">
+      <h1>Turn It!</h1>
+      <p class="tagline">Pick one square. Follow it as the picture turns.</p>
+    </header>
+
+    <div class="activity-list">
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🐞</div>
+        <div class="activity-body">
+          <h2>Follow the Bug</h2>
+          <ol class="how">
+            <li>The picture is going to turn.</li>
+            <li>Tap where the 🐞 will be.</li>
+            <li>Watch it turn!</li>
+          </ol>
+          <div class="level-pick" id="level-pick" aria-label="Choose a level"></div>
+        </div>
+        <button class="btn primary start" data-start="bug">Start</button>
+      </article>
+
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🔄</div>
+        <div class="activity-body">
+          <h2>Match It</h2>
+          <ol class="how">
+            <li>Each ↺ or ↻ is a quarter turn. You can drag the card too.</li>
+            <li>Make it look like the other one.</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="match">Start</button>
+      </article>
+
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">📄</div>
+        <div class="activity-body">
+          <h2>Fold It</h2>
+          <ol class="how">
+            <li>Tap each flap to fold it in.</li>
+            <li>Then turn your card to match.</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="fold">Start</button>
+      </article>
+
+      <article class="activity">
+        <div class="activity-icon" aria-hidden="true">🪞</div>
+        <div class="activity-body">
+          <h2>Turned or Flipped?</h2>
+          <ol class="how">
+            <li>Look at the two pictures.</li>
+            <li>Was it turned, or flipped like a mirror?</li>
+          </ol>
+        </div>
+        <button class="btn primary start" data-start="flip">Start</button>
+      </article>
+    </div>
+
+    <details class="grownups">
+      <summary>For grown-ups: the method and the move map</summary>
+      <p>Rotation puzzles get easier with one habit: <b>pick one square that stands out, say where it is, and follow it</b>. Then check a second square next to it (the bee). If the second square is still next to the first one in the same order going around, the picture was turned. If the order is backwards, it was flipped (a mirror image), which is a common wrong answer.</p>
+      <table class="move-map">
+        <thead>
+          <tr><th>Starts at</th><th>Quarter turn right ↻</th><th>Quarter turn left ↺</th><th>Upside down (either way)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Top side</td><td>Right side</td><td>Left side</td><td>Bottom side</td></tr>
+          <tr><td>Right side</td><td>Bottom side</td><td>Top side</td><td>Left side</td></tr>
+          <tr><td>Top-left corner</td><td>Top-right corner</td><td>Bottom-left corner</td><td>Bottom-right corner</td></tr>
+          <tr><td>Bottom-right corner</td><td>Bottom-left corner</td><td>Top-right corner</td><td>Top-left corner</td></tr>
+        </tbody>
+      </table>
+      <p><b>Upside down (180°)</b> is two quarter turns. Turning right twice and turning left twice land in the same place: every square jumps to the opposite side. In Follow the Bug, levels 4 and 5 pause halfway so the two quarter turns are easy to see. <b>Folding</b> flips a flap like a mirror (a triangle pointing up ends up pointing down), and only then does the picture turn.</p>
+      <p>Each activity is a set of 5 puzzles. Follow the Bug moves up a level after 4 or more right. Progress is saved in this browser only, and every puzzle is made up on the spot.</p>
+    </details>
+  </section>
+
+  <!-- One play area shared by every activity. -->
+  <section id="play" class="screen" hidden>
+    <div class="play-top">
+      <button class="icon-btn" id="home-btn" aria-label="Back to the start page">⌂</button>
+      <div class="dots" id="dots" aria-label="Puzzles in this set"></div>
+      <div class="level-tag" id="level-tag"></div>
+    </div>
+
+    <div class="prompt" id="prompt" aria-live="polite"></div>
+
+    <div class="boards" id="boards">
+      <div class="slot">
+        <div class="card-wrap" id="left-wrap">
+          <div class="card-rot" id="left-rot"></div>
+          <svg class="trail" id="trail" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="between" id="between" aria-hidden="true"></div>
+      <div class="slot">
+        <div class="card-wrap"><div id="right"></div></div>
+      </div>
+    </div>
+
+    <p class="coach" id="coach" aria-live="polite"></p>
+    <div class="controls" id="controls"></div>
+  </section>
+
+  <script src="shared.js"></script>
+  <script src="main.js"></script>
+  <script src="bug.js"></script>
+  <script src="turn.js"></script>
+  <script>Play.boot();</script>
+</body>
+</html>
