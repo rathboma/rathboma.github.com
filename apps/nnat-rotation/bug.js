@@ -79,21 +79,44 @@
     ui.dots(state.results, state.round);
   }
 
+  // Tapping places the 🐞 guess, then the 🐝 guess. Tapping a square that already has a guess takes it off.
+  // The turn only plays when she presses Go, so she can change her mind first.
   function guess(r, c) {
-    if (state.busy) return;
-    if (state.phase === 'guessBug') {
-      state.guessBug = [r, c];
-      R.addMarker(els().right, state.guessBug, 'bug').classList.add('guess');
-      if (state.bee) {
-        state.phase = 'guessBee';
-        ui.coach('Now tap where the 🐝 will be.');
-      } else {
-        play(0);
-      }
-    } else if (state.phase === 'guessBee') {
-      state.guessBee = [r, c];
-      R.addMarker(els().right, state.guessBee, 'bee').classList.add('guess');
-      play(0);
+    if (state.busy || !['guessBug', 'guessBee', 'ready'].includes(state.phase)) return;
+    const pos = [r, c];
+    if (same(state.guessBug, pos)) {
+      state.guessBug = null;
+    } else if (same(state.guessBee, pos)) {
+      state.guessBee = null;
+    } else if (!state.guessBug) {
+      state.guessBug = pos;
+    } else if (state.bee && !state.guessBee) {
+      state.guessBee = pos;
+    } else {
+      ui.coach('Tap a bug to take it off.');
+      return;
+    }
+    drawGuesses();
+  }
+
+  function drawGuesses() {
+    const right = els().right;
+    R.clearMarkers(right);
+    if (state.guessBug) R.addMarker(right, state.guessBug, 'bug').classList.add('guess');
+    if (state.guessBee) R.addMarker(right, state.guessBee, 'bee').classList.add('guess');
+
+    if (!state.guessBug) {
+      state.phase = 'guessBug';
+      ui.coach('Tap where the 🐞 will be.');
+      ui.controls([]);
+    } else if (state.bee && !state.guessBee) {
+      state.phase = 'guessBee';
+      ui.coach('Now tap where the 🐝 will be.');
+      ui.controls([]);
+    } else {
+      state.phase = 'ready';
+      ui.coach('Ready? Tap a bug again to change it.');
+      ui.controls([{ label: 'Go! ' + PROMPTS[state.op][0], onClick: () => play(0), kind: 'primary big' }]);
     }
   }
 
